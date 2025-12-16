@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CovoiturAmis//CovoiturAmis App//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Trajets CovoiturAmis
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:trip-1-a1b2c3d4@covoituramis.com
+DTSTART:20251220T100000Z
+DTEND:20251220T120000Z
+DTSTAMP:20241216T120000Z
+CREATED:20241216T120000Z
+DESCRIPTION:Trajet de covoiturage de Paris à Lyon\nDépart: Gare de Lyon\nArrivée: Perrache\nPrix: 25€ par place\nNotes: Trajet direct non-fumeur
+LOCATION:Gare de Lyon
+SUMMARY:Covoiturage: Paris → Lyon
+STATUS:CONFIRMED
+SEQUENCE:0
+ATTENDEE;CN=Alice;RSVP=TRUE;ROLE=REQ-PARTICIPANT:mailto:alice@example.com
+END:VEVENT
+BEGIN:VEVENT
+UID:trip-2-e5f6g7h8@covoituramis.com
+DTSTART:20251221T140000Z
+DTEND:20251221T160000Z
+DTSTAMP:20241216T120000Z
+CREATED:20241216T120000Z
+DESCRIPTION:Trajet de covoiturage Marseille-Nice\nDépart: Centre Bourse\nArrivée: Gare Nice-Ville\nPrix: 20€ par place\nNotes: Côte d'Azur express
+LOCATION:Centre Bourse Marseille
+SUMMARY:Covoiturage: Marseille → Nice
+STATUS:CONFIRMED
+SEQUENCE:0
+ATTENDEE;CN=Bob;RSVP=TRUE;ROLE=REQ-PARTICIPANT:mailto:bob@example.com
+END:VEVENT
+BEGIN:VEVENT
+UID:trip-3-i9j0k1l2@covoituramis.com
+DTSTART:20251222T090000Z
+DTEND:20251222T110000Z
+DTSTAMP:20241216T120000Z
+CREATED:20241216T120000Z
+DESCRIPTION:Trajet de covoiturage Bordeaux-Toulouse\nDépart: Gare de Bordeaux\nArrivée: Gare Matabiau\nPrix: 28€ par place\nNotes: Trajet confortable avec pauses
+LOCATION:Gare de Bordeaux
+SUMMARY:Covoiturage: Bordeaux → Toulouse
+STATUS:CONFIRMED
+SEQUENCE:0
+ATTENDEE;CN=Charlie;RSVP=TRUE;ROLE=REQ-PARTICIPANT:mailto:charlie@example.com
+END:VEVENT
+BEGIN:VEVENT
+UID:trip-4-m3n4o5p6@covoituramis.com
+DTSTART:20251223T073000Z
+DTEND:20251223T100000Z
+DTSTAMP:20241216T120000Z
+CREATED:20241216T120000Z
+DESCRIPTION:Trajet de covoiturage Nantes-Paris\nDépart: Gare de Nantes\nArrivée: Gare Montparnasse\nPrix: 35€ par place\nNotes: Trajet tôt le matin avec wifi à bord
+LOCATION:Gare de Nantes
+SUMMARY:Covoiturage: Nantes → Paris
+STATUS:CONFIRMED
+SEQUENCE:0
+END:VEVENT
+END:VCALENDAR

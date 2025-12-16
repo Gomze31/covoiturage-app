@@ -1,0 +1,64 @@
+{
+  "trips": [
+    {
+      "departure_city": "Paris",
+      "arrival_city": "Lyon",
+      "departure_address": "Gare de Lyon",
+      "arrival_address": "Perrache",
+      "departure_time": "2025-12-20T10:00:00",
+      "available_seats": 3,
+      "price_per_seat": 25,
+      "description": "Trajet direct non-fumeur, musique classique"
+    },
+    {
+      "departure_city": "Marseille",
+      "arrival_city": "Nice",
+      "departure_address": "Centre Bourse",
+      "arrival_address": "Gare Nice-Ville",
+      "departure_time": "2025-12-21T14:00:00",
+      "available_seats": 2,
+      "price_per_seat": 20,
+      "description": "Côte d'Azur express, voiture climatisée"
+    },
+    {
+      "departure_city": "Bordeaux",
+      "arrival_city": "Toulouse",
+      "departure_address": "Gare de Bordeaux",
+      "arrival_address": "Gare Matabiau",
+      "departure_time": "2025-12-22T09:00:00",
+      "available_seats": 4,
+      "price_per_seat": 28,
+      "description": "Trajet confortable, pauses prévues"
+    },
+    {
+      "departure_city": "Nantes",
+      "arrival_city": "Paris",
+      "departure_address": "Gare de Nantes",
+      "arrival_address": "Gare Montparnasse",
+      "departure_time": "2025-12-23T07:30:00",
+      "available_seats": 5,
+      "price_per_seat": 35,
+      "description": "Trajet tôt le matin, wifi à bord"
+    },
+    {
+      "departure_city": "Strasbourg",
+      "arrival_city": "Luxembourg",
+      "departure_address": "Gare Centrale",
+      "arrival_address": "Gare Centrale Luxembourg",
+      "departure_time": "2025-12-20T14:00:00",
+      "available_seats": 2,
+      "price_per_seat": 22,
+      "description": "Trajet international, papiers à jour"
+    },
+    {
+      "departure_city": "Lyon",
+      "arrival_city": "Chambéry",
+      "departure_address": "Perrache",
+      "arrival_address": "Gare de Chambéry",
+      "departure_time": "2025-12-21T08:00:00",
+      "available_seats": 3,
+      "price_per_seat": 18,
+      "description": "Montagne, trajet hivernal, pneus neige"
+    }
+  ]
+}

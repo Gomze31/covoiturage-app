@@ -1,0 +1,11 @@
+departure_city,arrival_city,departure_address,arrival_address,departure_time,available_seats,price_per_seat,description
+Paris,Lyon,Gare de Lyon,Perrache,2025-12-20T10:00:00,3,25,Trajet direct non-fumeur
+Marseille,Nice,Centre Bourse,Gare Nice-Ville,2025-12-21T14:00:00,2,20,Côte d'Azur express
+Paris,Bordeaux,Montparnasse,Gare de Bordeaux,2025-12-22T08:30:00,4,30,Confortable et sécurisé
+Lyon,Genève,Perrache,Gare Genève-Cornavin,2025-12-22T09:00:00,2,18,Trajet international
+Toulouse,Marseille,Gare Matabiau,Gare Saint-Charles,2025-12-23T16:00:00,3,22,Musique douce à bord
+Paris,Amiens,Gare du Nord,Gare d'Amiens,2025-12-20T07:00:00,5,15,Départ très tôt
+Strasbourg,Paris,Gare Centrale,Gare de l'Est,2025-12-21T11:00:00,3,28,Trajet longue distance
+Nice,Cannes,Centre Ville,Gare de Cannes,2025-12-22T13:30:00,2,12,Court trajet côtier
+Nantes,Rennes,Gare de Nantes,Gare de Rennes,2025-12-20T15:00:00,3,20,Trajet régional
+Lille,Paris,Gare de Lille,Gare du Nord,2025-12-21T06:30:00,4,25,Trajet rapide

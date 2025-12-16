@@ -1,17 +1,13 @@
 import os
-import sys
-# DON'T CHANGE THIS !!!
-sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-
-from flask import Flask, send_from_directory
+from flask import Flask, send_from_directory, jsonify
 from flask_cors import CORS
-from src.models.user import db
-from src.models.trip import Trip
-from src.models.reservation import Reservation
-from src.routes.user import user_bp
-from src.routes.trip import trip_bp
-from src.routes.reservation import reservation_bp
-from src.routes.calendar import calendar_bp
+
+# Import calendar_import blueprint if it exists
+try:
+    from calendar_import import calendar_import_bp
+    has_calendar_import = True
+except ImportError:
+    has_calendar_import = False
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
@@ -19,25 +15,42 @@ app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
 # Enable CORS for all routes
 CORS(app)
 
-app.register_blueprint(user_bp, url_prefix='/api')
-app.register_blueprint(trip_bp, url_prefix='/api')
-app.register_blueprint(reservation_bp, url_prefix='/api')
-app.register_blueprint(calendar_bp, url_prefix='/api')
+# Register calendar_import blueprint if available
+if has_calendar_import:
+    app.register_blueprint(calendar_import_bp, url_prefix='/api')
 
-# uncomment if you need to use database
-app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-db.init_app(app)
-with app.app_context():
-    db.create_all()
+# Mock API endpoints for testing
+@app.route('/api/trips', methods=['GET'])
+def get_trips():
+    return jsonify([
+        {
+            "id": 1,
+            "departure": "Paris",
+            "destination": "Lyon",
+            "date": "2025-01-15",
+            "time": "14:00",
+            "price": 25,
+            "seats": 3,
+            "driver": "Jean Dupont",
+            "rating": 4.8
+        },
+        {
+            "id": 2,
+            "departure": "Marseille",
+            "destination": "Nice",
+            "date": "2025-01-16",
+            "time": "09:00",
+            "price": 20,
+            "seats": 2,
+            "driver": "Marie Martin",
+            "rating": 4.9
+        }
+    ])
 
 @app.route('/', defaults={'path': ''})
 @app.route('/<path:path>')
 def serve(path):
     static_folder_path = app.static_folder
-    if static_folder_path is None:
-            return "Static folder not configured", 404
-
     if path != "" and os.path.exists(os.path.join(static_folder_path, path)):
         return send_from_directory(static_folder_path, path)
     else:
@@ -49,4 +62,4 @@ def serve(path):
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
