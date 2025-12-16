@@ -1,5 +1,5 @@
 import os
-from flask import Flask, send_from_directory, jsonify
+from flask import Flask, send_from_directory, jsonify, request
 from flask_cors import CORS
 
 # Import calendar_import blueprint if it exists
@@ -46,6 +46,42 @@ def get_trips():
             "rating": 4.9
         }
     ])
+# Authentication endpoints
+@app.route('/api/auth/register', methods=['POST'])
+def register():
+    data = request.get_json()
+    # En production, hachez le mot de passe et enregistrez dans la base de données
+    user = {
+        'id': hash(data.get('email')),
+        'username': data.get('username'),
+        'email': data.get('email'),
+        'phone': data.get('phone', ''),
+        'role': data.get('role', 'voyageur'),
+        'created_at': '2025-01-01'
+    }
+    return jsonify({'success': True, 'user': user})
+
+@app.route('/api/auth/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    # En production, vérifiez les identifiants dans la base de données
+    user = {
+        'id': hash(data.get('email')),
+        'username': data.get('email').split('@')[0],
+        'email': data.get('email'),
+        'phone': '0123456789',
+        'role': data.get('role', 'voyageur'),
+        'avatar': f"https://ui-avatars.com/api/?name={data.get('email').split('@')[0]}&background=3b82f6&color=fff",
+        'memberSince': 2025,
+        'rating': 4.8,
+        'reviewCount': 24
+    }
+    return jsonify({'success': True, 'user': user})
+
+@app.route('/api/auth/logout', methods=['POST'])
+def logout():
+    return jsonify({'success': True, 'message': 'Déconnecté avec succès'})
+
 
 @app.route('/', defaults={'path': ''})
 @app.route('/<path:path>')

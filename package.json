@@ -1,6 +1,7 @@
 {
   "name": "covoituramis",
   "version": "1.0.0",
+  "type": "module",
   "description": "Application de covoiturage moderne avec interface React",
   "main": "index.html",
   "scripts": {
@@ -9,12 +10,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "lucide-react": "^0.263.1",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "lucide-react": "^0.263.1"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.0.3",
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
     "vite": "^4.4.5"
   },
   "keywords": [
