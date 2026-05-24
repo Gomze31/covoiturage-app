@@ -1,10 +1,125 @@
 from flask import Blueprint, request, jsonify, Response
+from flask import Blueprint, request, jsonify, Response, render_template_string
 from src.models.user import db, User
 from src.models.trip import Trip
 from datetime import datetime, timedelta
 import uuid
+import urllib.parse
 
 calendar_bp = Blueprint('calendar', __name__)
+
+BOARDING_PASS_HTML = """
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte d'Embarquement - CovoiturAmis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-500: #06b6d4;
+            --primary-500: #3b82f6;
+            --bg-900: #071124;
+            --card-900: #0b2540;
+            --muted-400: #94a3b8;
+            --text: #ffffff;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-900);
+            background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.15), transparent 40%);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .ticket {
+            display: flex;
+            flex-direction: column;
+            background: rgba(11, 37, 64, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(6, 182, 212, 0.1);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .ticket { flex-direction: row; }
+        }
+        .ticket-main {
+            padding: 40px;
+            flex: 1;
+            border-bottom: 2px dashed rgba(255,255,255,0.1);
+        }
+        @media (min-width: 768px) {
+            .ticket-main { border-bottom: none; border-right: 2px dashed rgba(255,255,255,0.1); }
+        }
+        .ticket-stub {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(6, 182, 212, 0.05);
+        }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .brand { font-size: 24px; font-weight: 800; background: linear-gradient(135deg, var(--accent-500), var(--primary-500)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .route { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
+        .city { flex: 1; }
+        .city h2 { font-size: 36px; margin: 0; font-weight: 700; }
+        .city p { margin: 5px 0 0 0; color: var(--muted-400); font-size: 14px; }
+        .icon-car { font-size: 32px; color: var(--accent-500); }
+        .details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .label { font-size: 12px; text-transform: uppercase; color: var(--muted-400); letter-spacing: 1px; margin-bottom: 4px; }
+        .value { font-size: 18px; font-weight: 600; }
+        .qr-code { background: white; padding: 15px; border-radius: 12px; margin-bottom: 20px; }
+        .qr-code img { display: block; width: 150px; height: 150px; }
+        .notice { font-size: 12px; color: var(--muted-400); text-align: center; margin-top: 20px;}
+    </style>
+</head>
+<body>
+    <div class="ticket">
+        <div class="ticket-main">
+            <div class="header">
+                <div class="brand">CovoiturAmis</div>
+                <div class="role" style="font-weight: 600; padding: 6px 16px; background: rgba(6, 182, 212, 0.1); border-radius: 20px; color: var(--accent-500);">{{ role }}</div>
+            </div>
+            <div class="route">
+                <div class="city">
+                    <h2>{{ trip.departure_city[:3].upper() }}</h2>
+                    <p>{{ trip.departure_city }}</p>
+                </div>
+                <div class="icon-car">🚗</div>
+                <div class="city" style="text-align: right;">
+                    <h2>{{ trip.arrival_city[:3].upper() }}</h2>
+                    <p>{{ trip.arrival_city }}</p>
+                </div>
+            </div>
+            <div class="details">
+                <div><div class="label">Conducteur</div><div class="value">{{ driver_name }}</div></div>
+                <div><div class="label">Date de départ</div><div class="value">{{ start_time }}</div></div>
+                <div><div class="label">Lieu de RDV</div><div class="value">{{ trip.departure_address or trip.departure_city }}</div></div>
+                <div><div class="label">Prix / Place</div><div class="value">{{ trip.price_per_seat }} €</div></div>
+            </div>
+        </div>
+        <div class="ticket-stub">
+            <div class="qr-code">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=covoituramis-trip-{{ trip.id }}-{{ user.id }}" alt="QR Code">
+            </div>
+            <div class="label">SCANNEZ-MOI</div>
+            <div class="value" style="font-size: 14px; margin-top: 10px;">ID: #{{ "%05d" % trip.id }}</div>
+        </div>
+    </div>
+</body>
+</html>
+"""
 
 def generate_ics_content(trip, user_type='passenger', passenger_name=None):
     """Génère le contenu d'un fichier ICS pour un trajet"""
@@ -147,6 +262,11 @@ def get_google_calendar_url(trip_id):
         
         # URL Google Calendar
         google_url = f"https://calendar.google.com/calendar/render?action=TEMPLATE&text={title}&dates={start_formatted}/{end_formatted}&details={details}&location={location}"
+        title_encoded = urllib.parse.quote(title)
+        details_encoded = urllib.parse.quote(details)
+        location_encoded = urllib.parse.quote(location)
+        
+        google_url = f"https://calendar.google.com/calendar/render?action=TEMPLATE&text={title_encoded}&dates={start_formatted}/{end_formatted}&details={details_encoded}&location={location_encoded}"
         
         return jsonify({
             'google_calendar_url': google_url,
@@ -199,6 +319,11 @@ def get_outlook_calendar_url(trip_id):
         
         # URL Outlook Calendar
         outlook_url = f"https://outlook.live.com/calendar/0/deeplink/compose?subject={title}&startdt={start_formatted}&enddt={end_formatted}&body={body}&location={location}"
+        title_encoded = urllib.parse.quote(title)
+        body_encoded = urllib.parse.quote(body)
+        location_encoded = urllib.parse.quote(location)
+        
+        outlook_url = f"https://outlook.live.com/calendar/0/deeplink/compose?subject={title_encoded}&startdt={start_formatted}&enddt={end_formatted}&body={body_encoded}&location={location_encoded}"
         
         return jsonify({
             'outlook_calendar_url': outlook_url,
@@ -210,3 +335,28 @@ def get_outlook_calendar_url(trip_id):
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+@calendar_bp.route('/trips/<int:trip_id>/boarding-pass', methods=['GET'])
+def get_boarding_pass(trip_id):
+    """Générer une Carte d'Embarquement (Boarding Pass) HTML stylisée"""
+    try:
+        trip = Trip.query.get_or_404(trip_id)
+        user_id = request.args.get('user_id')
+        
+        if not user_id:
+            return jsonify({'error': 'user_id requis'}), 400
+            
+        user = User.query.get_or_404(user_id)
+        user_type = 'Conducteur' if trip.driver_id == int(user_id) else 'Passager'
+        
+        start_formatted = trip.departure_time.strftime('%d/%m/%Y à %H:%M')
+        
+        return render_template_string(
+            BOARDING_PASS_HTML, 
+            trip=trip, 
+            user=user, 
+            role=user_type,
+            driver_name=trip.driver.username,
+            start_time=start_formatted
+        )
+    except Exception as e:
+        return f"Erreur lors de la génération de la carte: {str(e)}", 500

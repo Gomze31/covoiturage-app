@@ -3,7 +3,7 @@ import React from 'react';
 export const Card = ({ children, className = '', ...props }) => {
   return (
     <div 
-      className={`bg-white/10 backdrop-blur-md rounded-xl border border-white/20 ${className}`}
+      className={`bg-[rgba(12,28,48,0.06)] backdrop-blur-lg rounded-2xl border border-white/6 p-0 ${className}`}
       {...props}
     >
       {children}
@@ -21,7 +21,7 @@ export const CardHeader = ({ children, className = '', ...props }) => {
 
 export const CardTitle = ({ children, className = '', ...props }) => {
   return (
-    <h3 className={`text-xl font-bold ${className}`} {...props}>
+    <h3 className={`text-xl font-semibold text-white ${className}`} {...props}>
       {children}
     </h3>
   );
@@ -29,7 +29,7 @@ export const CardTitle = ({ children, className = '', ...props }) => {
 
 export const CardDescription = ({ children, className = '', ...props }) => {
   return (
-    <p className={`text-sm text-gray-400 mt-1 ${className}`} {...props}>
+    <p className={`text-sm text-gray-300 mt-1 ${className}`} {...props}>
       {children}
     </p>
   );

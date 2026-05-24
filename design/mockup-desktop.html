@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup Desktop — CovoiturAmis</title>
+<link rel="stylesheet" href="./tokens.css">
+<style>
+body{margin:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.main{display:flex;gap:24px;padding:24px}
+.sidebar{width:320px}
+.content{flex:1}
+.trip-card{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.small-avatar{width:56px;height:56px;border-radius:12px}
+</style>
+</head>
+<body>
+<header class="header topbar">
+  <div class="brand">
+    <img src="./logo.svg" alt="logo" width="160"/>
+  </div>
+  <div>
+    <button class="btn-primary">Publier</button>
+  </div>
+</header>
+<main class="container main">
+  <aside class="sidebar">
+    <div class="card">
+      <h3>Rechercher</h3>
+      <input class="input" placeholder="Départ, destination..." />
+    </div>
+    <div style="height:16px"></div>
+    <div class="card">
+      <h4>Filtres</h4>
+      <p class="muted">Heure, prix, places</p>
+    </div>
+  </aside>
+  <section class="content">
+    <div class="card" style="margin-bottom:16px">
+      <h2>Trajets proposés</h2>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="trip-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <img class="small-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jean" />
+          <div>
+            <div style="font-weight:700">Paris → Lyon</div>
+            <div style="color:var(--muted-400)">15 mars • 14:00 • 3 places</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700">25€</div>
+          <div style="color:var(--muted-400)">Jean Dupont</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="trip-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <img class="small-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Marie" />
+          <div>
+            <div style="font-weight:700">Marseille → Nice</div>
+            <div style="color:var(--muted-400)">16 mars • 09:00 • 2 places</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700">15€</div>
+          <div style="color:var(--muted-400)">Marie Martin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
