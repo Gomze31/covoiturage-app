@@ -9,6 +9,13 @@ try:
 except ImportError:
     has_calendar_import = False
 
+# Import calendar routes blueprint if it exists (renamed to avoid stdlib shadowing)
+try:
+    from calendar_routes import calendar_bp
+    has_calendar = True
+except ImportError:
+    has_calendar = False
+
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
 
@@ -18,6 +25,10 @@ CORS(app)
 # Register calendar_import blueprint if available
 if has_calendar_import:
     app.register_blueprint(calendar_import_bp, url_prefix='/api')
+
+# Register calendar routes blueprint if available
+if has_calendar:
+    app.register_blueprint(calendar_bp, url_prefix='/api')
 
 # Mock API endpoints for testing
 @app.route('/api/trips', methods=['GET'])
@@ -46,6 +57,54 @@ def get_trips():
             "rating": 4.9
         }
     ])
+
+
+@app.route('/api/trips', methods=['POST'])
+def create_trip():
+    data = request.get_json() or {}
+    # Basic validation
+    required = ['departure', 'destination', 'date', 'time', 'price', 'seats']
+    if not all(k in data and data[k] for k in required):
+        return jsonify({'error': 'Champs manquants pour créer un trajet'}), 400
+
+    # Create an id and return the created trip (in-memory)
+    try:
+        new_id = int(datetime.utcnow().timestamp())
+    except Exception:
+        new_id = 0
+
+    created = {
+        'id': new_id,
+        'departure': data.get('departure'),
+        'destination': data.get('destination'),
+        'date': data.get('date'),
+        'time': data.get('time'),
+        'price': data.get('price'),
+        'seats': data.get('seats'),
+        'driver': data.get('driver', {'name': 'Anonyme'}),
+        'description': data.get('description', '')
+    }
+
+    return jsonify(created), 201
+
+
+@app.route('/api/reservations', methods=['POST'])
+def create_reservation():
+    data = request.get_json() or {}
+    # Expecting trip_id, user_id, seats
+    if not data.get('trip_id') or not data.get('user_id') or not data.get('seats'):
+        return jsonify({'error': 'Champs manquants pour la réservation'}), 400
+
+    # In a real app, persist reservation. Here we return success.
+    reservation = {
+        'id': hash(f"{data.get('trip_id')}-{data.get('user_id')}-{datetime.utcnow().timestamp()}"),
+        'trip_id': data.get('trip_id'),
+        'user_id': data.get('user_id'),
+        'seats': data.get('seats'),
+        'message': data.get('message', '')
+    }
+
+    return jsonify({'success': True, 'reservation': reservation}), 201
 # Authentication endpoints
 @app.route('/api/auth/register', methods=['POST'])
 def register():

@@ -4,17 +4,19 @@
 
 /* Global Styles */
 :root {
-  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
-  --gradient-dark: linear-gradient(to bottom right, #0f172a, #1e3a8a, #0f172a);
-  --shadow-glow: 0 20px 50px rgba(59, 130, 246, 0.15);
-  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --primary: 217.2 91.2% 59.8%;
-  --primary-foreground: 222.47 84% 4.9%;
-  --radius: 0.5rem;
+  /* Design 2026 tokens */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --radius: 0.75rem;
+  --glass-opacity: 0.06;
+  --gradient-primary: linear-gradient(135deg, rgba(6,179,212,1) 0%, rgba(59,130,246,1) 100%);
+  --gradient-accent: linear-gradient(90deg,#06b6d4 0%,#7c3aed 100%);
+  --gradient-dark: linear-gradient(180deg,#071124 0%, #0b2540 100%);
+  --shadow-glow: 0 30px 60px rgba(12, 74, 110, 0.25);
+  --transition-smooth: all 0.32s cubic-bezier(0.2, 0.9, 0.2, 1);
+  --background: 210 30% 7%;
+  --foreground: 210 20% 96%;
+  --card: 210 25% 8%;
+  --card-foreground: 210 18% 96%;
 }
 
 * {
@@ -24,9 +26,7 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: var(--gradient-dark);
@@ -59,6 +59,12 @@ body {
 
 .group:hover {
   transform: translateY(-4px);
+}
+
+/* Larger card lift for modern feel */
+.group:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: var(--shadow-glow);
 }
 
 /* Gradient Text */
@@ -293,9 +299,21 @@ header {
 
 /* Glass Morphism */
 .glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 28, 48, var(--glass-opacity));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  transition: var(--transition-smooth);
+}
+
+/* Subtle focus ring for accessibility */
+button:focus,
+input:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 6px 24px rgba(7, 18, 36, 0.24), 0 0 0 4px rgba(6,179,212,0.08);
+  transform: translateZ(0);
 }
 
 /* Custom Scrollbar for Modal */

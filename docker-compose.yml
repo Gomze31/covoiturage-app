@@ -2,12 +2,11 @@ version: '3.8'
 
 services:
   covoiturage-app:
-    build: ./covoiturage-app
+    build: .
     container_name: covoiturage-backend
     ports:
       - "5000:5000"
-    volumes:
-      - ./covoiturage-app/src/database:/app/src/database
+    # No host bind mount to ensure built frontend in image is served
     environment:
       - FLASK_ENV=production
     restart: unless-stopped

@@ -274,12 +274,12 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
-      <header className="glass-effect border-b border-white/10 sticky top-0 z-50">
+    <div className="min-h-screen">
+      <header className="glass border-b border-white/10 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="glass-effect p-2 rounded-xl">
+                  <div className="glass p-2 rounded-xl">
                 <Car className="w-6 h-6 text-cyan-400" />
               </div>
               <div>
@@ -307,7 +307,7 @@ function App() {
 
       <main className="container mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full mb-8 glass-effect" style={{ gridTemplateColumns: `repeat(${tabsGridCols}, 1fr)` }}>
+          <TabsList className="grid w-full mb-8 glass" style={{ gridTemplateColumns: `repeat(${tabsGridCols}, 1fr)` }}>
             <TabsTrigger value="discover" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-cyan-500">
               <Search className="w-4 h-4 mr-2" />
               Découvrir
@@ -333,7 +333,7 @@ function App() {
           </TabsList>
 
           <TabsContent value="discover" className="space-y-6">
-            <Card className="glass-effect border-white/10">
+            <Card className="glass border-white/10">
               <CardHeader>
                 <CardTitle className="text-white flex items-center">
                   <Search className="w-5 h-5 mr-2 text-cyan-400" />
@@ -360,7 +360,7 @@ function App() {
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredTrips.map((trip) => (
-                <Card key={trip.id} className="glass-effect border-white/10 hover:border-cyan-500/50 transition-all hover:scale-105">
+                <Card key={trip.id} className="glass border-white/10 hover:border-cyan-500/50 transition-all hover:scale-105">
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
@@ -425,7 +425,7 @@ function App() {
                               Réserver
                             </Button>
                           </DialogTrigger>
-                          <DialogContent className="glass-effect border-white/10">
+                          <DialogContent className="glass border-white/10">
                             <DialogHeader>
                               <DialogTitle className="text-white">Réserver ce trajet</DialogTitle>
                               <DialogDescription className="text-gray-300">
@@ -478,7 +478,7 @@ function App() {
             </div>
 
             {filteredTrips.length === 0 && (
-              <Card className="glass-effect border-white/10">
+              <Card className="glass border-white/10">
                 <CardContent className="py-12 text-center">
                   <Search className="w-16 h-16 text-gray-600 mx-auto mb-4" />
                   <p className="text-gray-400 text-lg">Aucun trajet trouvé</p>
@@ -489,7 +489,7 @@ function App() {
           </TabsContent>
 
           <TabsContent value="calendar" className="space-y-6">
-            <Card className="glass-effect border-white/10">
+            <Card className="glass border-white/10">
               <CardHeader>
                 <CardTitle className="text-white flex items-center">
                   <CalendarIcon className="w-5 h-5 mr-2 text-cyan-400" />
@@ -514,9 +514,9 @@ function App() {
             </Card>
           </TabsContent>
 
-          {userRole === 'conducteur' && (
+            {userRole === 'conducteur' && (
             <TabsContent value="create" className="space-y-6">
-              <Card className="glass-effect border-white/10">
+              <Card className="glass border-white/10">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center">
                     <Plus className="w-5 h-5 mr-2 text-cyan-400" />
@@ -611,10 +611,10 @@ function App() {
                 </CardContent>
               </Card>
             </TabsContent>
-          )}
+            )}
 
           <TabsContent value="import" className="space-y-6">
-            <Card className="glass-effect border-white/10">
+            <Card className="glass border-white/10">
               <CardHeader>
                 <CardTitle className="text-white flex items-center">
                   <Upload className="w-5 h-5 mr-2 text-cyan-400" />
@@ -649,7 +649,7 @@ function App() {
           </TabsContent>
 
           <TabsContent value="account" className="space-y-6">
-            <Card className="glass-effect border-white/10">
+            <Card className="glass border-white/10">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-white flex items-center">
@@ -742,15 +742,15 @@ function App() {
                 <div className="mt-6 pt-6 border-t border-white/10">
                   <h3 className="text-white font-semibold mb-4">Statistiques</h3>
                   <div className="grid grid-cols-3 gap-4">
-                    <div className="glass-effect p-4 rounded-lg text-center">
+                    <div className="glass p-4 rounded-lg text-center">
                       <p className="text-2xl font-bold text-cyan-400">0</p>
                       <p className="text-gray-400 text-sm">Trajets effectués</p>
                     </div>
-                    <div className="glass-effect p-4 rounded-lg text-center">
+                    <div className="glass p-4 rounded-lg text-center">
                       <p className="text-2xl font-bold text-cyan-400">5.0</p>
                       <p className="text-gray-400 text-sm">Note moyenne</p>
                     </div>
-                    <div className="glass-effect p-4 rounded-lg text-center">
+                    <div className="glass p-4 rounded-lg text-center">
                       <p className="text-2xl font-bold text-cyan-400">0</p>
                       <p className="text-gray-400 text-sm">Avis reçus</p>
                     </div>
@@ -773,7 +773,7 @@ function App() {
         </Tabs>
       </main>
 
-      <footer className="glass-effect border-t border-white/10 mt-12">
+      <footer className="glass border-t border-white/10 mt-12">
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <p className="text-gray-400 text-sm">© 2024 Covoituramis. Tous droits réservés.</p>
