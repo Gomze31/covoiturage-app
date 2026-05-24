@@ -42,8 +42,13 @@ def get_trips():
             "time": "14:00",
             "price": 25,
             "seats": 3,
-            "driver": "Jean Dupont",
-            "rating": 4.8
+            "driver": {
+                "name": "Jean Dupont",
+                "rating": 4.8,
+                "trips": 45,
+                "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Jean"
+            },
+            "description": "Trajet direct sur autoroute"
         },
         {
             "id": 2,
@@ -53,8 +58,13 @@ def get_trips():
             "time": "09:00",
             "price": 20,
             "seats": 2,
-            "driver": "Marie Martin",
-            "rating": 4.9
+            "driver": {
+                "name": "Marie Martin",
+                "rating": 4.9,
+                "trips": 78,
+                "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Marie"
+            },
+            "description": "Vue sur mer, arrêt possible à Cannes"
         }
     ])
 

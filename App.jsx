@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
+import React, { useState, useEffect, Component } from 'react'
 import Auth from './Auth.jsx'
+import Onboarding from './Onboarding.jsx'
 import { Button } from './components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card.jsx'
 import { Input } from './components/ui/input.jsx'
@@ -9,11 +10,42 @@ import { Badge } from './components/ui/badge.jsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs.jsx'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from './components/ui/dialog.jsx'
 import { Car, MapPin, Calendar as CalendarIcon, Users, Clock, Star, Plus, Upload, User, LogOut, Edit, Check, X, Search, Filter } from 'lucide-react'
+import TripMap from './components/TripMap.jsx'
 import './App.css'
+
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null, errorInfo: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+  componentDidCatch(error, errorInfo) {
+    console.error("ErrorBoundary caught an error", error, errorInfo);
+    this.setState({ errorInfo });
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: '20px', color: 'red', background: '#fff', zIndex: 9999, position: 'relative' }}>
+          <h2>Oops! Une erreur s'est produite.</h2>
+          <details style={{ whiteSpace: 'pre-wrap' }}>
+            {this.state.error && this.state.error.toString()}
+            <br />
+            {this.state.errorInfo && this.state.errorInfo.componentStack}
+          </details>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [currentUser, setCurrentUser] = useState(null)
+  const [isInitialized, setIsInitialized] = useState(true)
   const [activeTab, setActiveTab] = useState('discover')
   const [trips, setTrips] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
@@ -46,6 +78,11 @@ function App() {
   const tabsGridCols = userRole === 'conducteur' ? 5 : 4
 
   useEffect(() => {
+    const init = localStorage.getItem('appInitialized')
+    if (!init) {
+      setIsInitialized(false)
+    }
+
     const savedUser = localStorage.getItem('currentUser')
     if (savedUser) {
       try {
@@ -75,8 +112,8 @@ function App() {
     } else {
       const query = searchQuery.toLowerCase()
       const filtered = trips.filter(trip =>
-        trip.departure.toLowerCase().includes(query) ||
-        trip.destination.toLowerCase().includes(query)
+        trip.departure?.toLowerCase().includes(query) ||
+        trip.destination?.toLowerCase().includes(query)
       )
       setFilteredTrips(filtered)
     }
@@ -152,10 +189,10 @@ function App() {
       ...newTrip,
       id: trips.length + 1,
       driver: {
-        name: currentUser.username,
+        name: currentUser?.username,
         rating: 5.0,
         trips: 0,
-        avatar: currentUser.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentUser.username}`
+        avatar: currentUser?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentUser?.username}`
       }
     }
 
@@ -203,7 +240,7 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           trip_id: tripId,
-          user_id: currentUser.id,
+          user_id: currentUser?.id,
           seats: reservationData.seats,
           message: reservationData.message
         })
@@ -261,12 +298,21 @@ function App() {
 
   const cancelEditProfile = () => {
     setProfileData({
-      username: currentUser.username || '',
-      email: currentUser.email || '',
-      phone: currentUser.phone || '',
-      bio: currentUser.bio || ''
+      username: currentUser?.username || '',
+      email: currentUser?.email || '',
+      phone: currentUser?.phone || '',
+      bio: currentUser?.bio || ''
     })
     setIsEditingProfile(false)
+  }
+
+  const handleOnboardingComplete = (user) => {
+    setIsInitialized(true)
+    handleLogin(user)
+  }
+
+  if (!isInitialized) {
+    return <Onboarding onComplete={handleOnboardingComplete} />
   }
 
   if (!isAuthenticated) {
@@ -292,11 +338,11 @@ function App() {
                 {userRole === 'conducteur' ? '🚗 Conducteur' : '👤 Voyageur'}
               </Badge>
               <div className="text-right">
-                <p className="text-sm font-medium text-white">{currentUser.username}</p>
-                <p className="text-xs text-gray-400">{currentUser.email}</p>
+                <p className="text-sm font-medium text-white">{currentUser?.username}</p>
+                <p className="text-xs text-gray-400">{currentUser?.email}</p>
               </div>
               <img 
-                src={currentUser.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentUser.username}`} 
+                src={currentUser?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentUser?.username}`} 
                 alt="Avatar" 
                 className="w-10 h-10 rounded-full border-2 border-cyan-500"
               />
@@ -358,6 +404,8 @@ function App() {
               </CardContent>
             </Card>
 
+            <TripMap trips={filteredTrips} />
+
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredTrips.map((trip) => (
                 <Card key={trip.id} className="glass border-white/10 hover:border-cyan-500/50 transition-all hover:scale-105">
@@ -390,19 +438,19 @@ function App() {
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <img 
-                          src={trip.driver.avatar} 
-                          alt={trip.driver.name}
+                          src={trip.driver?.avatar} 
+                          alt={trip.driver?.name}
                           className="w-10 h-10 rounded-full border-2 border-cyan-500"
                         />
                         <div className="flex-1">
-                          <p className="text-white font-medium text-sm">{trip.driver.name}</p>
+                          <p className="text-white font-medium text-sm">{trip.driver?.name}</p>
                           <div className="flex items-center gap-2 text-xs text-gray-400">
                             <div className="flex items-center">
                               <Star className="w-3 h-3 text-yellow-400 fill-yellow-400 mr-1" />
-                              {trip.driver.rating}
+                              {trip.driver?.rating}
                             </div>
                             <span>•</span>
-                            <span>{trip.driver.trips} trajets</span>
+                            <span>{trip.driver?.trips} trajets</span>
                           </div>
                         </div>
                       </div>
@@ -672,7 +720,7 @@ function App() {
               <CardContent>
                 <div className="flex items-start gap-6 mb-6">
                   <img 
-                    src={currentUser.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentUser.username}`}
+                    src={currentUser?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentUser?.username}`}
                     alt="Avatar"
                     className="w-24 h-24 rounded-full border-4 border-cyan-500"
                   />
@@ -789,4 +837,11 @@ function App() {
   )
 }
 
-export default App
+export default function AppWithErrorBoundary() {
+  return (
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  )
+}
+#Test de pool 
